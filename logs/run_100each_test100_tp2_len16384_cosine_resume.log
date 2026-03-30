@@ -1,0 +1,86 @@
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.
+`torch_dtype` is deprecated! Use `dtype` instead!
+2026-03-30 21:01:29.608479: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama_fast.LlamaTokenizerFast'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thoroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565 - if you loaded a llama tokenizer from a GGUF file you can ignore this message.
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+`torch_dtype` is deprecated! Use `dtype` instead!
+2026-03-30 21:01:32.310737: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[LESS][rank0] Using device: cuda:0
+[LESS][rank0] Enabled gradient checkpointing
+[LESS][rank0] Trainable parameter tensors used for scoring: 675/675
+[LESS][rank0] Loaded 100 test examples
+[LESS][rank0] Computing test gradient norm
+[LESS][rank0] Local test grad norm sq: 5.002180287556257
+[LESS][rank0] Global test grad norm sq: 7.379303932189941
+[LESS][rank0] Scoring 400 sampled train examples across 4 sources
+[LESS][rank0] Scored train example 1/400: OpenMathReasoning#0 (elapsed 7.7s, completed 1/400)
+[LESS][rank0] Scored train example 2/400: OpenMathReasoning#1 (elapsed 17.6s, completed 2/400)
+[LESS][rank0] Scored train example 3/400: OpenMathReasoning#2 (elapsed 41.2s, completed 3/400)
+[LESS][rank0] Scored train example 4/400: OpenMathReasoning#3 (elapsed 59.5s, completed 4/400)
+[LESS][rank0] Scored train example 5/400: OpenMathReasoning#4 (elapsed 77.3s, completed 5/400)
+[LESS][rank0] Scored train example 6/400: OpenMathReasoning#5 (elapsed 93.7s, completed 6/400)
+[LESS][rank0] Scored train example 7/400: OpenMathReasoning#6 (elapsed 104.7s, completed 7/400)
+[LESS][rank0] Scored train example 8/400: OpenMathReasoning#7 (elapsed 123.8s, completed 8/400)
+[LESS][rank0] Scored train example 9/400: OpenMathReasoning#8 (elapsed 140.0s, completed 9/400)
+[LESS][rank0] Scored train example 10/400: OpenMathReasoning#9 (elapsed 158.8s, completed 10/400)
+[LESS][rank0] Scored train example 11/400: OpenMathReasoning#10 (elapsed 172.0s, completed 11/400)
+[LESS][rank0] Scored train example 12/400: OpenMathReasoning#11 (elapsed 216.4s, completed 12/400)
+[LESS][rank0] Scored train example 13/400: OpenMathReasoning#12 (elapsed 237.6s, completed 13/400)
+[LESS][rank0] Scored train example 14/400: OpenMathReasoning#13 (elapsed 265.8s, completed 14/400)
+[LESS][rank0] Scored train example 15/400: OpenMathReasoning#14 (elapsed 281.8s, completed 15/400)
+[LESS][rank0] Scored train example 16/400: OpenMathReasoning#15 (elapsed 304.0s, completed 16/400)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/score_messages_data.py", line 69, in <module>
+[rank0]:     main()
+[rank0]:   File "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/score_messages_data.py", line 65, in main
+[rank0]:     run_scoring(config)
+[rank0]:   File "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/less_scoring/score.py", line 632, in run_scoring
+[rank0]:     row = score_train_example(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/less_scoring/score.py", line 371, in score_train_example
+[rank0]:     loss.backward()
+[rank0]:   File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 625, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:   File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 354, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:   File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 841, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.33 GiB. GPU 0 has a total capacity of 79.25 GiB of which 5.05 GiB is free. Process 1489330 has 25.06 GiB memory in use. Process 477505 has 30.86 GiB memory in use. Including non-PyTorch memory, this process has 18.25 GiB memory in use. Of the allocated memory 17.27 GiB is allocated by PyTorch, and 346.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W330 21:12:34.827310879 ProcessGroupNCCL.cpp:1524] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W0330 21:12:36.312000 581135 torch/distributed/elastic/multiprocessing/api.py:908] Sending process 581409 closing signal SIGTERM
+E0330 21:12:37.486000 581135 torch/distributed/elastic/multiprocessing/api.py:882] failed (exitcode: 1) local_rank: 0 (pid: 581408) of binary: /home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/bin/python3
+Traceback (most recent call last):
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 936, in main
+    run(args)
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/distributed/run.py", line 927, in run
+    elastic_launch(
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 156, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yulan_pretrain/lvzhihao/Scaling_data_167/.venv/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 293, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/score_messages_data.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-03-30_21:12:36
+  host      : zuchongzhi
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 581408)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

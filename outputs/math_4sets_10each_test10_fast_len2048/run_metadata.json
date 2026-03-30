@@ -1,0 +1,26 @@
+{
+  "config": {
+    "model_path": "/media/lvzhihao/hf_models/300B_Base",
+    "train_sources_path": "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/examples/train_sources.math_4sets.10each.json",
+    "test_path": "/mnt/yulan_pretrain/mount/data_adapted/MATH-500",
+    "output_dir": "/mnt/yulan_pretrain/pretrain-linear-moe/lvzhihao/PostTrain/LESS/outputs/math_4sets_10each_test10_fast_len2048",
+    "max_length": 2048,
+    "test_batch_size": 1,
+    "seed": 42,
+    "sample_size_test": 10,
+    "learning_rate": 1.0,
+    "trust_remote_code": true,
+    "dtype": "bfloat16",
+    "device": "cuda:0",
+    "gradient_storage_device": "cpu",
+    "gradient_storage_dtype": "float32",
+    "last_n_layers": 4,
+    "parameter_name_patterns": []
+  },
+  "test_metadata": {
+    "num_test_examples": 10,
+    "num_test_examples_with_valid_tokens": 10,
+    "total_valid_test_labels": 3043
+  },
+  "num_scored_train_samples": 40
+}

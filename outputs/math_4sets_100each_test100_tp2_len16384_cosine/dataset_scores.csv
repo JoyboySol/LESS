@@ -1,0 +1,2 @@
+source_name,num_samples,num_samples_with_valid_labels,sum_grad_dot,mean_grad_dot,sum_cosine_score,mean_cosine_score,sum_benefit_score,mean_benefit_score,sum_loss_change_score,mean_loss_change_score
+OpenMathReasoning,16,16,0.45848966017365456,0.02865560376085341,0.12114826160575465,0.0075717663503596655,0.12114826160575465,0.0075717663503596655,-0.12114826160575465,-0.0075717663503596655

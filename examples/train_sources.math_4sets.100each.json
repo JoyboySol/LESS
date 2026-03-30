@@ -1,0 +1,22 @@
+[
+  {
+    "name": "OpenMathReasoning",
+    "path": "/mnt/yulan_pretrain/mount/data_adapted/OpenMathReasoning/OpenMathReasoning/data",
+    "sample_size": 100
+  },
+  {
+    "name": "Nemotron-Math-v2-math",
+    "path": "/mnt/yulan_pretrain/mount/data_adapted/Nemotron-Math-v2-math/Nemotron-Math-v2/data/math/splits",
+    "sample_size": 100
+  },
+  {
+    "name": "Numina-Cot-Qwen3",
+    "path": "/mnt/yulan_pretrain/mount/data_adapted/Numina-Cot-Qwen3/Numina-Cot-Qwen3/splits",
+    "sample_size": 100
+  },
+  {
+    "name": "Ring-lite-sft-data-Math",
+    "path": "/mnt/yulan_pretrain/mount/data_adapted/Ring-lite-sft-data/Ring-lite-sft-data/Math",
+    "sample_size": 100
+  }
+]

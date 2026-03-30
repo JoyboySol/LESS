@@ -1,0 +1,4 @@
+[LESS][rank0] Using device: cuda:0
+[LESS][rank0] Enabled gradient checkpointing
+[LESS][rank0] Trainable parameter tensors used for scoring: 675/675
+[LESS][rank0] Loaded 10 test examples
